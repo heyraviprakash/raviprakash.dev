@@ -1,0 +1,7 @@
+# Netlify reads this file on every deploy; it overrides the settings in the UI.
+[build]
+  command = "npm run build"
+  publish = "dist/browser"
+
+[build.environment]
+  NODE_VERSION = "24"

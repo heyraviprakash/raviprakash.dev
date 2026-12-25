@@ -1,0 +1,51 @@
+{
+  "name": "raviprakash-dev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync-notes": "node scripts/sync-notes.mjs",
+    "predev": "node scripts/sync-notes.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-og.mjs",
+    "dev": "ng serve --port 3000 --host 0.0.0.0",
+    "og": "node scripts/generate-og.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/sync-notes.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-og.mjs",
+    "build": "ng build",
+    "postbuild": "node scripts/create-404.mjs",
+    "preview": "ng serve --configuration production --port 3000 --host 0.0.0.0",
+    "clean": "rm -rf dist .angular",
+    "lint": "tsc --noEmit -p tsconfig.app.json"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/dompurify": "^3.0.5",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.2",
+    "mermaid": "^13.0.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@fontsource/plus-jakarta-sans": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^22.14.0",
+    "satori": "0.67.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "6.0.3"
+  }
+}
