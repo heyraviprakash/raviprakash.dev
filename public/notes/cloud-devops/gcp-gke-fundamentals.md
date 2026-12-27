@@ -307,8 +307,8 @@ spec:
 
 - Ingress needs a Service as its backend. A Service does not need an Ingress.
 - `ClusterIP` is enough on VPC-native clusters, the default for new clusters. Older routes-based clusters need `NodePort`.
-- GKE Ingress does not rewrite paths. The app receives the full `/orders/...` path. In ASP.NET Core, `UsePathBase("/orders")` can handle this.
-- The default health check expects `200` from `/`. Provide a `/health` endpoint and set it through `readinessProbe` or `BackendConfig`.
+- GKE Ingress does not rewrite paths. The app receives the full `/orders/...` path. In ASP.NET Core, call `app.UsePathBase("/orders")` and then `app.UseRouting()`. Without the explicit `UseRouting()` after it, minimal hosting (.NET 6+) matches routes too early and returns 404.
+- The default health check expects `200` from `/`. Provide a health endpoint such as `/health/ready` and set it through `readinessProbe` or `BackendConfig`.
 
 ---
 
@@ -565,8 +565,11 @@ kubectl logs POD_NAME -n NAMESPACE
 gcloud container clusters describe CLUSTER_NAME --location=LOCATION \
   --format="value(network,subnetwork)"
 
-# Run an image locally and check its port and start command
-docker run --rm -p 8080:80 IMAGE_NAME
+# Run an image locally: -p HOST_PORT:CONTAINER_PORT
+docker run --rm -p 8080:80 IMAGE_NAME     # Angular + nginx (listens on 80)
+docker run --rm -p 8080:8080 IMAGE_NAME   # .NET 8+ API (listens on 8080)
+
+# Check the port and start command of an image
 docker inspect IMAGE_NAME --format "{{.Config.ExposedPorts}} {{.Config.Entrypoint}} {{.Config.Cmd}}"
 ```
 
@@ -580,6 +583,7 @@ Delete in this order, so that no load balancer is left behind:
 # 1. Load balancers
 kubectl delete ingress my-ingress
 kubectl delete gateway my-gateway
+kubectl get svc -A                        # also delete any Service of type LoadBalancer
 
 # 2. Cluster
 gcloud container clusters delete CLUSTER_NAME --location=LOCATION
@@ -627,7 +631,7 @@ flowchart LR
 | GKE | AKS |
 | Pub/Sub | Service Bus |
 | Cloud Storage | Blob Storage |
-| Cloud SQL | Azure SQL |
+| Cloud SQL (MySQL, PostgreSQL, SQL Server) | Azure Database for MySQL / PostgreSQL, Azure SQL |
 | Artifact Registry | Container Registry |
 
 ---
@@ -685,7 +689,7 @@ spec:
 
 ### How to read any Kubernetes YAML
 
-Every file has the same four parts:
+Most files have the same four parts. A few kinds differ: ConfigMap and Secret use `data` instead of `spec`.
 
 | Part | Question it answers |
 |---|---|
@@ -866,7 +870,7 @@ You do not need to master these. Know that they exist and what problem they solv
 | ★ RBAC | Who can do what inside the cluster |
 | ★ Service account | The identity of a pod |
 | ★ Workload Identity Federation for GKE | Gives pods access to GCP services without key files |
-| NetworkPolicy | Firewall rules between pods |
+| NetworkPolicy | Firewall rules between pods. On a Standard cluster, works only with Dataplane V2 or network policy enforcement turned on |
 | Pod Security Standards | Block risky pods, e.g. privileged or root |
 | Private cluster | Nodes without public IPs |
 | Admission controller | Checks or changes objects before they are saved. Policy tools use this |
