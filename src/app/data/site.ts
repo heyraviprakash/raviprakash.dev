@@ -24,7 +24,8 @@ export const SITE_CONFIG = {
     'Ravi Prakash is a Software & Cloud Engineer with 7+ years in C#, .NET and SQL. Notes on software architecture, Angular, cloud, DevOps and databases.',
   tagline: 'Software architecture, cloud & code, explained simply.',
   taglinePrefix: 'Software architecture, cloud & code,',
-  taglineHighlight: '' // explained simply.,
+  // explained simply.
+  taglineHighlight: '',
   heroIntro:
     "A personal engineering journal on designing and building software. I've spent 7+ years building software, mainly with C#, .NET and databases, and I work with Angular too. Now I'm going deeper into cloud and DevOps. I share what I learn, the trade-offs behind design choices, and examples I build myself.",
   mission:
