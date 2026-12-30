@@ -5,6 +5,13 @@ date: "2026-12-19"
 tags: ["system-design", "distributed-systems", "transactions", "consistency"]
 ---
 
+## Simple idea
+
+- **ACID** = the data is **correct right now**. All steps of a transaction happen, or none do.
+- **BASE** = the system **always answers**, and the data becomes correct a little later.
+
+So: use ACID for money and orders, and BASE for likes, feeds and logs.
+
 ## ACID (relational transactions)
 
 | Letter | Meaning | Simple example (transfer ₹100 from A to B) |

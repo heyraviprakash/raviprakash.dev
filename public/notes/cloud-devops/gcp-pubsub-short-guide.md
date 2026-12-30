@@ -7,6 +7,13 @@ topic: "cloud-devops"
 tags: ["gcp", "pubsub", "messaging", "architecture", "dotnet"]
 ---
 
+## Simple idea
+
+- **Pub/Sub** = a **message box between services**. One app sends a message, and others pick it up when they are ready.
+- **Topic** = where messages are sent. **Subscription** = where one service reads its own copy.
+
+So: the sender doesn't wait, and it doesn't need to know who is listening.
+
 Sending a message with Pub/Sub is easy. Handling duplicates, failures and ordering is where most teams struggle. This guide covers how Pub/Sub works, then the seven common challenges and their fixes.
 
 ## How Pub/Sub works

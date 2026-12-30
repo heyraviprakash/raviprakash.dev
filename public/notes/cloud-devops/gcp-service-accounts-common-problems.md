@@ -7,6 +7,14 @@ topic: "cloud-devops"
 tags: ["gcp", "iam", "service-account", "security", "dotnet"]
 ---
 
+## Simple idea
+
+- **User account** = how a **person** signs in.
+- **Service account** = how an **app** signs in.
+- **Role** = what that account is **allowed to do**.
+
+So: give each app its own service account, with only the roles it needs.
+
 Creating a service account is easy. Leaked keys, "permission denied" errors and accounts with too much access are where teams struggle. This guide covers how service accounts work, then the seven common challenges and their fixes.
 
 ## How service accounts work

@@ -7,6 +7,13 @@ topic: "databases"
 tags: ["sql", "postgresql", "sql-server", "indexing"]
 ---
 
+## Simple idea
+
+- **Without an index** = the database **reads every row** to find yours.
+- **With an index** = it **jumps almost straight** to the right rows.
+
+So: reads get faster, but every write does a little more work to keep the index up to date.
+
 When a query starts taking three seconds on a table with two million rows, developers often reach for caching or bigger hardware first. Most of the time, the real fix is a single well-chosen index.
 
 ## The textbook analogy

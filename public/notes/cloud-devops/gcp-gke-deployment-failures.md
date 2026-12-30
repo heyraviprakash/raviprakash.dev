@@ -7,6 +7,13 @@ topic: "cloud-devops"
 tags: ["gcp", "gke", "kubernetes", "architecture", "dotnet"]
 ---
 
+## Simple idea
+
+- **GKE** = Google's managed **Kubernetes**. It runs your containers and restarts them when they fail.
+- **You describe the result** you want in YAML, and Kubernetes keeps working to make it true.
+
+So: a failed deployment usually means that Kubernetes **can't reach the result you asked for**. The fix is to find out what is blocking it.
+
 Deploying a container to GKE is easy. Understanding why it restarts, stays pending or drops requests during a deploy is harder. This guide covers how GKE works, then the seven common challenges and their fixes.
 
 ## How GKE works

@@ -7,6 +7,12 @@ topic: "csharp-dotnet"
 tags: ["csharp", "dotnet", "aspnet-core", "web-api"]
 ---
 
+## Simple idea
+
+- **Web API** = a program that **receives HTTP requests and returns JSON**.
+- **Minimal API** = one line connects a **URL** to a **C# method**, with no controller class.
+- **Dependency injection** = the framework **hands your method the services it needs**.
+
 Modern ASP.NET Core removes almost all of the ceremony developers remember from older versions of .NET. You can go from an empty folder to a fast, well-structured JSON API in a single file — and still keep a clean path for growing into controllers or vertical slices later.
 
 ## 1. Scaffold the project
