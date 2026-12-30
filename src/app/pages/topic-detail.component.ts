@@ -1,17 +1,25 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Location } from '@angular/common';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { EmptyVideosComponent } from '../components/empty-videos.component';
 import { ModuleSectionComponent } from '../components/module-section.component';
-import { NoteRowComponent } from '../components/note-row.component';
 import { TopicIconComponent } from '../components/topic-icon.component';
 import { VideoCardComponent } from '../components/video-card.component';
-import { getModuleNotes, getNoteBySlug, getNotesByTopic } from '../data/notes';
+import { getModuleNotes, getNoteBySlug, getNotesByTopic, type NoteItem } from '../data/notes';
 import { getTopicBySlug } from '../data/topics';
 import { VIDEOS } from '../data/videos';
 import { SeoService } from '../services/seo.service';
 import { NotFoundComponent } from './not-found.component';
+
+interface NoteGroup {
+  anchor: string;
+  number?: number;
+  heading: string;
+  description: string;
+  notes: NoteItem[];
+}
 
 @Component({
   selector: 'app-topic-detail-page',
@@ -20,7 +28,6 @@ import { NotFoundComponent } from './not-found.component';
     RouterLink,
     TopicIconComponent,
     ModuleSectionComponent,
-    NoteRowComponent,
     VideoCardComponent,
     EmptyVideosComponent,
     NotFoundComponent,
@@ -97,37 +104,21 @@ import { NotFoundComponent } from './not-found.component';
           </div>
 
           <div class="mt-6">
-            @if (modules().length > 0) {
-              <nav aria-label="Modules" class="flex flex-wrap gap-2">
-                @for (entry of modules(); track entry.module.slug) {
-                  <a
-                    [routerLink]="[]"
-                    [fragment]="entry.module.slug"
-                    class="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg"
-                  >
-                    <span class="font-mono tabular-nums text-accent">{{ entry.module.number }}</span>
-                    {{ entry.module.title }}
-                  </a>
-                }
-              </nav>
-              <div class="mt-10 space-y-14">
-                @for (entry of modules(); track entry.module.slug) {
-                  <app-module-section [module]="entry.module" [notes]="entry.notes" />
-                }
-              </div>
-              @if (standaloneNotes().length > 0) {
-                <h3 class="mt-16 mb-6 text-xl font-semibold tracking-[-0.02em] text-fg">
-                  More notes on this topic
-                </h3>
-              }
-            }
-            @if (standaloneNotes().length > 0) {
+            @if (groups().length > 0) {
               <div class="border-t border-fg">
-                @for (note of standaloneNotes(); track note.slug) {
-                  <app-note-row [note]="note" />
+                @for (group of groups(); track group.anchor) {
+                  <app-module-section
+                    [anchor]="group.anchor"
+                    [number]="group.number"
+                    [heading]="group.heading"
+                    [description]="group.description"
+                    [notes]="group.notes"
+                    [open]="openGroups().has(group.anchor)"
+                    (openChange)="setOpen(group.anchor, $event)"
+                  />
                 }
               </div>
-            } @else if (modules().length === 0) {
+            } @else {
               <div class="border-y border-border py-12">
                 <p class="text-base font-medium text-fg">
                   New notes for {{ current.title }} are coming soon.
@@ -173,6 +164,8 @@ export class TopicDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
+  private readonly location = inject(Location);
+  private readonly fragment = toSignal(this.route.fragment, { initialValue: null });
   private readonly slug = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('slug') ?? '')),
     { initialValue: '' },
@@ -183,11 +176,42 @@ export class TopicDetailComponent {
     const current = this.topic();
     return current ? getNotesByTopic(current.slug) : [];
   });
-  readonly standaloneNotes = computed(() => this.relatedNotes().filter((note) => !note.module));
-  readonly modules = computed(() => {
+  /**
+   * The modules of the topic, then its other notes. A topic without modules is
+   * one group of its own.
+   */
+  readonly groups = computed((): NoteGroup[] => {
     const current = this.topic();
-    return current ? getModuleNotes(current.slug) : [];
+    if (!current) return [];
+    const modules = getModuleNotes(current.slug).map(({ module, notes }) => ({
+      anchor: module.slug,
+      number: module.number,
+      heading: module.title,
+      description: module.description,
+      notes,
+    }));
+    const others = this.relatedNotes().filter((note) => !note.module);
+    if (others.length === 0) return modules;
+    return modules.length === 0
+      ? [
+          {
+            anchor: current.slug,
+            heading: current.title,
+            description: current.description,
+            notes: others,
+          },
+        ]
+      : [
+          ...modules,
+          {
+            anchor: 'more-notes',
+            heading: 'More notes',
+            description: 'Other notes on this topic.',
+            notes: others,
+          },
+        ];
   });
+  readonly openGroups = signal<ReadonlySet<string>>(new Set());
   readonly relatedVideos = computed(() => {
     const current = this.topic();
     return current ? VIDEOS.filter((video) => video.topic === current.slug) : [];
@@ -201,6 +225,19 @@ export class TopicDetailComponent {
   });
 
   constructor() {
+    // Open the module named in the address. A group on its own needs no click.
+    effect(() => {
+      const groups = this.groups();
+      const fragment = this.fragment();
+      this.openGroups.set(
+        new Set(
+          groups.length === 1
+            ? [groups[0].anchor]
+            : groups.filter(({ anchor }) => anchor === fragment).map(({ anchor }) => anchor),
+        ),
+      );
+    });
+
     effect(() => {
       const current = this.topic();
       this.seo.update({
@@ -222,5 +259,22 @@ export class TopicDetailComponent {
             : undefined,
       });
     });
+  }
+
+  setOpen(anchor: string, open: boolean): void {
+    this.openGroups.update((current) => {
+      const next = new Set(current);
+      if (open) next.add(anchor);
+      else next.delete(anchor);
+      return next;
+    });
+    // Keep the open module in the address, so that Back from a note returns to it.
+    if (open && this.groups().length > 1) {
+      this.location.replaceState(
+        `/topics/${this.slug()}#${anchor}`,
+        '',
+        this.location.getState(),
+      );
+    }
   }
 }
