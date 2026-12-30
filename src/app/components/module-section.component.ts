@@ -1,58 +1,37 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { NoteItem } from '../data/notes';
+import type { NoteGroup } from '../data/notes';
 
-/** A titled group of notes. The notes show once the title is clicked. */
+/** One group of notes: its title on the left, its notes on the right. */
 @Component({
   selector: 'app-module-section',
   standalone: true,
   imports: [RouterLink],
-  host: { class: 'block border-b border-border' },
+  host: { class: 'block' },
   template: `
-    <details
-      [id]="anchor()"
-      [open]="open()"
-      (toggle)="onToggle($event)"
-      class="group/module scroll-mt-20"
+    <section
+      [id]="group().anchor"
+      [attr.aria-labelledby]="group().anchor + '-title'"
+      class="grid scroll-mt-20 gap-x-12 gap-y-5 border-t border-fg pt-6 lg:grid-cols-12"
     >
-      <summary
-        class="group flex cursor-pointer list-none items-center gap-5 py-5 [&::-webkit-details-marker]:hidden"
-      >
-        <span class="min-w-0 flex-1">
-          @if (number(); as value) {
-            <span class="mb-1 block text-xs font-medium text-accent">Module {{ value }}</span>
-          }
-          <h3
-            class="text-xl font-semibold leading-snug tracking-[-0.02em] text-fg group-hover:text-accent"
-          >
-            {{ heading() }}
-          </h3>
-          <span class="mt-1 block max-w-2xl text-sm leading-relaxed text-muted">
-            {{ description() }}
-          </span>
-        </span>
-        <span class="shrink-0 text-xs tabular-nums text-muted">{{ countLabel() }}</span>
-        <svg
-          class="h-5 w-5 shrink-0 text-muted transition-transform group-open/module:rotate-180 group-hover:text-accent"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+      <div class="lg:col-span-4">
+        <p class="text-xs font-medium text-accent">{{ group().label }}</p>
+        <h3
+          [id]="group().anchor + '-title'"
+          class="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em] text-fg"
         >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </summary>
+          {{ group().title }}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{{ group().description }}</p>
+      </div>
 
-      <ol class="mb-6 border-t border-border sm:ml-6">
-        @for (note of notes(); track note.slug) {
-          <li class="border-b border-border last:border-b-0">
+      <ol class="lg:col-span-8 lg:-mt-3">
+        @for (note of group().notes; track note.slug) {
+          <li class="border-b border-border">
             <a [routerLink]="['/notes', note.slug]" class="group flex items-baseline gap-4 py-3.5">
-              @if (number(); as value) {
+              @if (group().number; as number) {
                 <span class="w-7 shrink-0 font-mono text-xs tabular-nums text-accent">
-                  {{ value }}.{{ note.order }}
+                  {{ number }}.{{ note.order }}
                 </span>
               }
               <span
@@ -65,25 +44,9 @@ import type { NoteItem } from '../data/notes';
           </li>
         }
       </ol>
-    </details>
+    </section>
   `,
 })
 export class ModuleSectionComponent {
-  readonly anchor = input.required<string>();
-  readonly heading = input.required<string>();
-  readonly description = input.required<string>();
-  readonly notes = input.required<NoteItem[]>();
-  /** Left out for a group that is not a numbered module. */
-  readonly number = input<number>();
-  readonly open = input(false);
-  readonly openChange = output<boolean>();
-
-  readonly countLabel = computed(() =>
-    this.notes().length === 1 ? '1 note' : `${this.notes().length} notes`,
-  );
-
-  onToggle(event: Event): void {
-    const isOpen = (event.target as HTMLDetailsElement).open;
-    if (isOpen !== this.open()) this.openChange.emit(isOpen);
-  }
+  readonly group = input.required<NoteGroup>();
 }
