@@ -16,6 +16,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import DOMPurify from 'dompurify';
 import { map } from 'rxjs';
+import { ModuleNotesNavComponent } from '../components/module-notes-nav.component';
 import { NoteRowComponent } from '../components/note-row.component';
 import { getModuleBySlug } from '../data/modules';
 import { getModuleNotes, getNoteBySlug, getSortedNotes, loadNoteMarkdown } from '../data/notes';
@@ -30,7 +31,7 @@ import { NotFoundComponent } from './not-found.component';
 @Component({
   selector: 'app-note-detail-page',
   standalone: true,
-  imports: [RouterLink, NoteRowComponent, NotFoundComponent],
+  imports: [RouterLink, ModuleNotesNavComponent, NoteRowComponent, NotFoundComponent],
   template: `
     @if (displayNote(); as current) {
       <div
@@ -99,6 +100,20 @@ import { NotFoundComponent } from './not-found.component';
 
         <div class="mt-12 grid gap-12 lg:grid-cols-12">
           <div class="min-w-0 lg:col-span-8">
+            @if (moduleEntry(); as entry) {
+              <!-- Keyed by note, so the list is closed again on the next note. -->
+              @for (slug of [current.slug]; track slug) {
+                <details class="mb-10 border-t border-border pt-5 lg:hidden">
+                  <summary class="cursor-pointer text-sm font-medium text-fg">
+                    In this module
+                    <span class="font-normal text-muted">
+                      ({{ current.order }} of {{ entry.notes.length }})
+                    </span>
+                  </summary>
+                  <app-module-notes-nav class="mt-4" [entry]="entry" [currentSlug]="slug" />
+                </details>
+              }
+            }
             <div class="border-t border-border pt-10">
               @if (loading()) {
                 <div class="space-y-4" aria-label="Loading note content">
@@ -220,9 +235,15 @@ import { NotFoundComponent } from './not-found.component';
 
           @if (!loading() && !loadError() && headings().length > 0) {
             <aside class="hidden lg:block lg:col-span-4">
-              <div class="sticky top-28 border-t border-border pt-5">
+              <div
+                class="sticky top-28 border-t border-border pt-5"
+                [class]="moduleEntry() ? 'max-h-[calc(100vh-8rem)] overflow-y-auto' : ''"
+              >
                 <h2 class="text-xs font-semibold text-fg">On this page</h2>
-                <ul class="mt-4 max-h-[calc(100vh-12rem)] space-y-2.5 overflow-y-auto text-sm">
+                <ul
+                  class="mt-4 space-y-2.5 text-sm"
+                  [class]="moduleEntry() ? '' : 'max-h-[calc(100vh-12rem)] overflow-y-auto'"
+                >
                   @for (heading of headings(); track heading.id) {
                     <li [class.pl-4]="heading.level === 3">
                       <a
@@ -236,6 +257,18 @@ import { NotFoundComponent } from './not-found.component';
                     </li>
                   }
                 </ul>
+                @if (moduleEntry(); as entry) {
+                  <nav aria-labelledby="module-notes-title" class="mt-7 border-t border-border pt-5">
+                    <h2 id="module-notes-title" class="text-xs font-semibold text-fg">
+                      In this module
+                    </h2>
+                    <app-module-notes-nav
+                      class="mt-4"
+                      [entry]="entry"
+                      [currentSlug]="current.slug"
+                    />
+                  </nav>
+                }
               </div>
             </aside>
           }
@@ -324,6 +357,11 @@ export class NoteDetailComponent {
     return current ? getTopicBySlug(current.topic) : undefined;
   });
   readonly module = computed(() => getModuleBySlug(this.note()?.module));
+  readonly moduleEntry = computed(() => {
+    const current = this.note();
+    if (!current?.module) return undefined;
+    return getModuleNotes(current.topic).find((entry) => entry.module.slug === current.module);
+  });
   readonly formattedDate = computed(() => {
     const current = this.displayNote();
     return current ? formatDisplayDate(current.date) : '';
