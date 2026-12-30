@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NoteRowComponent } from '../components/note-row.component';
+import { TopicNotesComponent } from '../components/topic-notes.component';
 import { getSortedNotes } from '../data/notes';
 import { getTopicBySlug, TOPICS, type TopicSlug } from '../data/topics';
 import { SeoService } from '../services/seo.service';
@@ -8,7 +9,7 @@ import { SeoService } from '../services/seo.service';
 @Component({
   selector: 'app-notes-page',
   standalone: true,
-  imports: [NoteRowComponent],
+  imports: [NoteRowComponent, TopicNotesComponent],
   template: `
     <div class="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -93,7 +94,9 @@ import { SeoService } from '../services/seo.service';
       </p>
 
       <div class="mt-6">
-        @if (filteredNotes().length > 0) {
+        @if (groupedTopic(); as topicSlug) {
+          <app-topic-notes class="mt-9" [topic]="topicSlug" />
+        } @else if (filteredNotes().length > 0) {
           <div class="border-t border-fg">
             @for (note of filteredNotes(); track note.slug) {
               <app-note-row [note]="note" />
@@ -144,6 +147,13 @@ export class NotesComponent {
         topicTitle.includes(normalized)
       );
     });
+  });
+
+  /** A chosen topic is shown by module. A search shows a plain list of matches. */
+  readonly groupedTopic = computed(() => {
+    const topic = this.activeTopic();
+    const searching = this.query().trim().length > 0;
+    return topic !== 'all' && !searching && this.filteredNotes().length > 0 ? topic : undefined;
   });
 
   readonly hasActiveFilters = computed(

@@ -1,6 +1,6 @@
 import { getModulesByTopic, type NoteModule } from './modules';
 import { GENERATED_NOTES } from './notes.generated';
-import type { TopicSlug } from './topics';
+import { getTopicBySlug, type TopicSlug } from './topics';
 
 /**
  * Note metadata interface & helpers.
@@ -59,6 +59,41 @@ export function getModuleNotes(topicSlug: TopicSlug): ModuleWithNotes[] {
       ),
     }))
     .filter(({ notes }) => notes.length > 0);
+}
+
+export interface NoteGroup {
+  anchor: string;
+  label: string;
+  title: string;
+  description: string;
+  notes: NoteItem[];
+  /** Set for a module. */
+  number?: number;
+}
+
+/**
+ * The notes of a topic by module, then the notes outside any module. A topic
+ * without modules is one group with the topic's own title.
+ */
+export function getNoteGroups(topicSlug: TopicSlug): NoteGroup[] {
+  const topic = getTopicBySlug(topicSlug);
+  const modules = getModuleNotes(topicSlug).map(({ module, notes }) => ({
+    anchor: module.slug,
+    label: `Module ${module.number}`,
+    title: module.title,
+    description: module.description,
+    notes,
+    number: module.number,
+  }));
+  const others = getNotesByTopic(topicSlug).filter((note) => !note.module);
+  if (!topic || others.length === 0) return modules;
+
+  const rest =
+    modules.length > 0
+      ? { anchor: 'more-notes', title: 'More notes', description: 'Other notes on this topic.' }
+      : { anchor: topic.slug, title: topic.title, description: topic.description };
+  const label = others.length === 1 ? '1 note' : `${others.length} notes`;
+  return [...modules, { ...rest, label, notes: others }];
 }
 
 export async function loadNoteMarkdown(note: NoteItem): Promise<string> {
