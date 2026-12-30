@@ -131,8 +131,20 @@ export function stripFrontmatter(raw: string): string {
   return extractFrontmatter(raw).content;
 }
 
+/**
+ * Drops a "Contents" list of in-page links, with the rule under it: the
+ * "On this page" menu beside the note already shows the same sections.
+ */
+function stripContentsList(content: string): string {
+  return content.replace(
+    /^##[ \t]+(?:table of )?contents[ \t]*\r?\n\s*(?:[ \t]*(?:\d+\.|[-*])[ \t]+\[[^\n]+\]\(#[^)\n]*\)[ \t]*(?:\r?\n|$))+(?:\s*^---[ \t]*(?:\r?\n|$))?\s*/im,
+    '',
+  );
+}
+
 export function parseMarkdown(markdown: string): ParsedMarkdown {
-  const { frontmatter, content } = extractFrontmatter(markdown);
+  const { frontmatter, content: rawContent } = extractFrontmatter(markdown);
+  const content = stripContentsList(rawContent);
   const headings: TocHeading[] = [];
   const usedIds = new Map<string, number>();
   let hasMermaid = false;
