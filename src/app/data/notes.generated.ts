@@ -119,6 +119,502 @@ export const GENERATED_NOTES: NoteItem[] = [
     "file": "/notes/cloud-devops/gcp-gke-deployment-failures.md"
   },
   {
+    "slug": "senior-aspnet-core-interview-checklist",
+    "title": "Senior ASP.NET Core Interview Checklist",
+    "summary": "The ten questions to be ready for in a senior ASP.NET Core interview, with a link to the note that answers each one.",
+    "date": "2026-12-21",
+    "readTime": 1,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "interview"
+    ],
+    "file": "/notes/csharp-dotnet/senior-aspnet-core-interview-checklist.md"
+  },
+  {
+    "slug": "middleware-pipeline",
+    "title": "Middleware Pipeline",
+    "summary": "How every request passes through a chain of middleware, the right order to register it, and how to write your own.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "middleware",
+      "interview"
+    ],
+    "module": "core-framework",
+    "order": 1,
+    "file": "/notes/csharp-dotnet/01-core-framework/01-middleware-pipeline.md"
+  },
+  {
+    "slug": "dependency-injection",
+    "title": "Dependency Injection (DI)",
+    "summary": "How the built-in container works, singleton vs scoped vs transient, and the captive dependency trap.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "dependency-injection",
+      "interview"
+    ],
+    "module": "core-framework",
+    "order": 2,
+    "file": "/notes/csharp-dotnet/01-core-framework/02-dependency-injection.md"
+  },
+  {
+    "slug": "routing-filters-request-lifecycle",
+    "title": "Request Lifecycle, Routing & Filters",
+    "summary": "What happens from Kestrel to your action method and back: endpoint routing, the filter pipeline and their order.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "routing",
+      "filters",
+      "interview"
+    ],
+    "module": "core-framework",
+    "order": 3,
+    "file": "/notes/csharp-dotnet/01-core-framework/03-routing-filters-request-lifecycle.md"
+  },
+  {
+    "slug": "model-binding-validation",
+    "title": "Model Binding & Validation",
+    "summary": "How ASP.NET Core turns a request into C# objects, how to validate them, and how to prevent over-posting.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "validation",
+      "security",
+      "interview"
+    ],
+    "module": "core-framework",
+    "order": 4,
+    "file": "/notes/csharp-dotnet/01-core-framework/04-model-binding-validation.md"
+  },
+  {
+    "slug": "configuration-options-pattern",
+    "title": "Configuration & Options Pattern",
+    "summary": "Where settings come from, which source wins, and when to use IOptions, IOptionsSnapshot or IOptionsMonitor.",
+    "date": "2026-12-21",
+    "readTime": 2,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "configuration",
+      "interview"
+    ],
+    "module": "core-framework",
+    "order": 5,
+    "file": "/notes/csharp-dotnet/01-core-framework/05-configuration-options-pattern.md"
+  },
+  {
+    "slug": "async-await",
+    "title": "async/await, Deadlocks, ConfigureAwait, Task vs ValueTask",
+    "summary": "What the compiler does with async code, why blocking on it hurts, and when to use ConfigureAwait and ValueTask.",
+    "date": "2026-12-21",
+    "readTime": 4,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "async",
+      "performance",
+      "interview"
+    ],
+    "module": "csharp-and-runtime",
+    "order": 1,
+    "file": "/notes/csharp-dotnet/02-csharp-and-runtime/01-async-await.md"
+  },
+  {
+    "slug": "gc-memory-disposable-span",
+    "title": "GC, Memory, IDisposable & Span<T>",
+    "summary": "How the garbage collector works, when to implement IDisposable, what Span<T> is for, and how memory leaks happen in .NET.",
+    "date": "2026-12-21",
+    "readTime": 4,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "memory",
+      "garbage-collection",
+      "performance",
+      "interview"
+    ],
+    "module": "csharp-and-runtime",
+    "order": 2,
+    "file": "/notes/csharp-dotnet/02-csharp-and-runtime/02-gc-memory-disposable-span.md"
+  },
+  {
+    "slug": "linq-ienumerable-iqueryable",
+    "title": "LINQ: Deferred Execution, IEnumerable vs IQueryable",
+    "summary": "When a LINQ query really runs, and why IEnumerable and IQueryable can mean very different SQL.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "linq",
+      "ef-core",
+      "performance",
+      "interview"
+    ],
+    "module": "csharp-and-runtime",
+    "order": 3,
+    "file": "/notes/csharp-dotnet/02-csharp-and-runtime/03-linq-ienumerable-iqueryable.md"
+  },
+  {
+    "slug": "ef-core-tracking-n-plus-1",
+    "title": "EF Core: Tracking, Loading & the N+1 Problem",
+    "summary": "How change tracking works, how to load related data, and how to find and fix the N+1 problem.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "ef-core",
+      "sql",
+      "performance",
+      "interview"
+    ],
+    "module": "data-access",
+    "order": 1,
+    "file": "/notes/csharp-dotnet/03-data-access/01-ef-core-tracking-n-plus-1.md"
+  },
+  {
+    "slug": "ef-core-transactions-concurrency-migrations",
+    "title": "EF Core: Transactions, Concurrency & Migrations",
+    "summary": "When you need an explicit transaction, how optimistic concurrency works with a row version, and how to run migrations safely.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "ef-core",
+      "transactions",
+      "concurrency",
+      "migrations",
+      "interview"
+    ],
+    "module": "data-access",
+    "order": 2,
+    "file": "/notes/csharp-dotnet/03-data-access/02-ef-core-transactions-concurrency-migrations.md"
+  },
+  {
+    "slug": "dapper-vs-ef-sql-performance",
+    "title": "Dapper vs EF Core, Indexing & Query Optimization",
+    "summary": "When to choose Dapper or EF Core, how indexes work, and a checklist for making slow queries fast.",
+    "date": "2026-12-21",
+    "readTime": 4,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "ef-core",
+      "dapper",
+      "sql",
+      "indexing",
+      "interview"
+    ],
+    "module": "data-access",
+    "order": 3,
+    "file": "/notes/csharp-dotnet/03-data-access/03-dapper-vs-ef-sql-performance.md"
+  },
+  {
+    "slug": "jwt-and-refresh-tokens",
+    "title": "JWT Authentication & Refresh Tokens",
+    "summary": "How to validate a JWT in ASP.NET Core, rotate refresh tokens, and handle logout when tokens can't simply be deleted.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "security",
+      "jwt",
+      "authentication",
+      "interview"
+    ],
+    "module": "security",
+    "order": 1,
+    "file": "/notes/csharp-dotnet/04-security/01-jwt-and-refresh-tokens.md"
+  },
+  {
+    "slug": "oauth2-openid-connect",
+    "title": "OAuth 2.0 & OpenID Connect",
+    "summary": "What OAuth 2.0 and OpenID Connect each do, which flow to use when, and how ID tokens differ from access tokens.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "security",
+      "oauth2",
+      "openid-connect",
+      "interview"
+    ],
+    "module": "security",
+    "order": 2,
+    "file": "/notes/csharp-dotnet/04-security/02-oauth2-openid-connect.md"
+  },
+  {
+    "slug": "authorization-policies",
+    "title": "Authorization: Roles, Claims & Policies",
+    "summary": "Roles, claims and policies compared, resource-based checks that prevent IDOR, and when to return 401 or 403.",
+    "date": "2026-12-21",
+    "readTime": 2,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "security",
+      "authorization",
+      "interview"
+    ],
+    "module": "security",
+    "order": 3,
+    "file": "/notes/csharp-dotnet/04-security/03-authorization-policies.md"
+  },
+  {
+    "slug": "cors-csrf-rate-limiting",
+    "title": "CORS, CSRF & Rate Limiting",
+    "summary": "What CORS really protects, how to stop CSRF, and how to limit requests with the built-in rate limiter.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "security",
+      "cors",
+      "csrf",
+      "rate-limiting",
+      "interview"
+    ],
+    "module": "security",
+    "order": 4,
+    "file": "/notes/csharp-dotnet/04-security/04-cors-csrf-rate-limiting.md"
+  },
+  {
+    "slug": "aspnet-core-caching",
+    "title": "Caching: In-Memory, Distributed (Redis), Output & HybridCache",
+    "summary": "In-memory, Redis, HybridCache and output caching compared, with invalidation and the classic cache problems.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "caching",
+      "redis",
+      "performance",
+      "interview"
+    ],
+    "module": "performance-and-architecture",
+    "order": 1,
+    "file": "/notes/csharp-dotnet/05-performance-and-architecture/01-caching.md"
+  },
+  {
+    "slug": "clean-architecture-solid",
+    "title": "Clean Architecture & SOLID",
+    "summary": "Layers whose dependencies point inward, the five SOLID rules with C# examples, and when this is too much.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "architecture",
+      "solid",
+      "clean-code",
+      "interview"
+    ],
+    "module": "performance-and-architecture",
+    "order": 2,
+    "file": "/notes/csharp-dotnet/05-performance-and-architecture/02-clean-architecture-solid.md"
+  },
+  {
+    "slug": "cqrs-mediatr-repository",
+    "title": "CQRS, MediatR & Repository Pattern",
+    "summary": "Separating reads from writes, what MediatR adds, and whether you need a repository on top of EF Core.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "architecture",
+      "cqrs",
+      "mediatr",
+      "design-patterns",
+      "interview"
+    ],
+    "module": "performance-and-architecture",
+    "order": 3,
+    "file": "/notes/csharp-dotnet/05-performance-and-architecture/03-cqrs-mediatr-repository.md"
+  },
+  {
+    "slug": "microservices-gateway-messaging",
+    "title": "Microservices, API Gateway & Messaging",
+    "summary": "API gateways, sync vs async communication, message brokers, and keeping data correct with Saga and Outbox.",
+    "date": "2026-12-21",
+    "readTime": 4,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "architecture",
+      "microservices",
+      "messaging",
+      "interview"
+    ],
+    "module": "performance-and-architecture",
+    "order": 4,
+    "file": "/notes/csharp-dotnet/05-performance-and-architecture/04-microservices-gateway-messaging.md"
+  },
+  {
+    "slug": "resilience-idempotency",
+    "title": "Resilience (Polly) & Idempotency",
+    "summary": "Timeouts, retries and circuit breakers with Polly, and idempotency keys that make a retry safe.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "resilience",
+      "polly",
+      "idempotency",
+      "interview"
+    ],
+    "module": "performance-and-architecture",
+    "order": 5,
+    "file": "/notes/csharp-dotnet/05-performance-and-architecture/05-resilience-idempotency.md"
+  },
+  {
+    "slug": "logging-observability-health-checks",
+    "title": "Logging, Observability & Health Checks",
+    "summary": "Structured logging, metrics and traces with OpenTelemetry, and liveness vs readiness health checks.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "observability",
+      "logging",
+      "opentelemetry",
+      "interview"
+    ],
+    "module": "performance-and-architecture",
+    "order": 6,
+    "file": "/notes/csharp-dotnet/05-performance-and-architecture/06-logging-observability-health-checks.md"
+  },
+  {
+    "slug": "exception-handling-problemdetails",
+    "title": "Global Exception Handling & ProblemDetails",
+    "summary": "Handling every error in one place with IExceptionHandler, and returning a consistent ProblemDetails response.",
+    "date": "2026-12-21",
+    "readTime": 2,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "error-handling",
+      "interview"
+    ],
+    "module": "practical-and-production",
+    "order": 1,
+    "file": "/notes/csharp-dotnet/06-practical-and-production/01-exception-handling-problemdetails.md"
+  },
+  {
+    "slug": "api-versioning",
+    "title": "API Versioning",
+    "summary": "When a change needs a new version, four ways to version an API, and how to retire an old version.",
+    "date": "2026-12-21",
+    "readTime": 2,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "web-api",
+      "versioning",
+      "interview"
+    ],
+    "module": "practical-and-production",
+    "order": 2,
+    "file": "/notes/csharp-dotnet/06-practical-and-production/02-api-versioning.md"
+  },
+  {
+    "slug": "background-jobs",
+    "title": "Background Jobs: IHostedService, BackgroundService, Hangfire",
+    "summary": "BackgroundService, in-process queues and Hangfire: which one to use, and what happens to a job on restart.",
+    "date": "2026-12-21",
+    "readTime": 2,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "aspnet-core",
+      "background-jobs",
+      "hangfire",
+      "interview"
+    ],
+    "module": "practical-and-production",
+    "order": 3,
+    "file": "/notes/csharp-dotnet/06-practical-and-production/03-background-jobs.md"
+  },
+  {
+    "slug": "dotnet-testing",
+    "title": "Unit & Integration Testing",
+    "summary": "What to unit test, what to integration test, and how to use WebApplicationFactory with Testcontainers.",
+    "date": "2026-12-21",
+    "readTime": 2,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "testing",
+      "xunit",
+      "interview"
+    ],
+    "module": "practical-and-production",
+    "order": 4,
+    "file": "/notes/csharp-dotnet/06-practical-and-production/04-testing.md"
+  },
+  {
+    "slug": "dotnet-docker-cicd-azure",
+    "title": "Docker, CI/CD & Azure Deployment",
+    "summary": "A multi-stage Dockerfile, a CI/CD pipeline, deployment strategies, and choosing where to host on Azure.",
+    "date": "2026-12-21",
+    "readTime": 3,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "docker",
+      "cicd",
+      "azure",
+      "interview"
+    ],
+    "module": "practical-and-production",
+    "order": 5,
+    "file": "/notes/csharp-dotnet/06-practical-and-production/05-docker-cicd-azure.md"
+  },
+  {
+    "slug": "dotnet-system-design-round",
+    "title": "System Design Round (URL Shortener & Order System)",
+    "summary": "A step-by-step way to answer any design question, with a URL shortener and an order system worked out.",
+    "date": "2026-12-21",
+    "readTime": 4,
+    "topic": "csharp-dotnet",
+    "tags": [
+      "dotnet",
+      "system-design",
+      "interview",
+      "case-study"
+    ],
+    "module": "practical-and-production",
+    "order": 6,
+    "file": "/notes/csharp-dotnet/06-practical-and-production/06-system-design-round.md"
+  },
+  {
     "slug": "gcp-pubsub-short-guide",
     "title": "Google Cloud Pub/Sub: How It Works, Common Challenges and Fixes",
     "summary": "A short, practical guide to Pub/Sub: the core flow, seven common problems, and how to fix each one.",

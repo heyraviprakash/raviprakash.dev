@@ -76,6 +76,54 @@ export const MODULES: NoteModule[] = [
     title: 'Real-World System Design',
     description: 'Putting it all together: Instagram, IRCTC Tatkal, UPI.',
   },
+  {
+    slug: 'core-framework',
+    number: 1,
+    topic: 'csharp-dotnet',
+    title: 'Core Framework',
+    description:
+      'How ASP.NET Core itself works: the request pipeline, DI, routing, filters, binding and configuration.',
+  },
+  {
+    slug: 'csharp-and-runtime',
+    number: 2,
+    topic: 'csharp-dotnet',
+    title: 'C# & Runtime',
+    description:
+      'The language and runtime behind ASP.NET Core: async, memory and LINQ.',
+  },
+  {
+    slug: 'data-access',
+    number: 3,
+    topic: 'csharp-dotnet',
+    title: 'Data Access',
+    description:
+      'EF Core and SQL: performance and consistency, not just CRUD.',
+  },
+  {
+    slug: 'security',
+    number: 4,
+    topic: 'csharp-dotnet',
+    title: 'Security',
+    description:
+      'Authentication, authorization and web security basics for API developers.',
+  },
+  {
+    slug: 'performance-and-architecture',
+    number: 5,
+    topic: 'csharp-dotnet',
+    title: 'Performance & Architecture',
+    description:
+      'Design decisions: caching, architecture, microservices, resilience and observability.',
+  },
+  {
+    slug: 'practical-and-production',
+    number: 6,
+    topic: 'csharp-dotnet',
+    title: 'Practical & Production',
+    description:
+      'Real project work: errors, versioning, jobs, tests, deployment and a design round.',
+  },
 ];
 
 export function getModuleBySlug(slug: string | undefined): NoteModule | undefined {
