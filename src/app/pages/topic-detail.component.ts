@@ -85,24 +85,6 @@ import { NotFoundComponent } from './not-found.component';
         </div>
 
         <section class="mt-16 pt-12 border-t border-border">
-          <h2 class="text-2xl font-bold tracking-[-0.02em] text-fg">Videos</h2>
-          <div class="mt-6">
-            @if (relatedVideos().length > 0) {
-              <div class="grid gap-6 md:grid-cols-3">
-                @for (video of relatedVideos(); track video.id) {
-                  <app-video-card [video]="video" />
-                }
-              </div>
-            } @else {
-              <app-empty-videos
-                title="No videos in this topic yet"
-                [description]="'The first ' + current.shortTitle + ' video is not recorded yet. Start with the written notes below.'"
-              />
-            }
-          </div>
-        </section>
-
-        <section class="mt-16 pt-12 border-t border-border">
           <div class="flex items-end justify-between gap-4">
             <h2 class="text-2xl font-bold tracking-[-0.02em] text-fg">Notes</h2>
             <a
@@ -116,6 +98,18 @@ import { NotFoundComponent } from './not-found.component';
 
           <div class="mt-6">
             @if (modules().length > 0) {
+              <nav aria-label="Modules" class="flex flex-wrap gap-2">
+                @for (entry of modules(); track entry.module.slug) {
+                  <a
+                    [routerLink]="[]"
+                    [fragment]="entry.module.slug"
+                    class="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg"
+                  >
+                    <span class="font-mono tabular-nums text-accent">{{ entry.module.number }}</span>
+                    {{ entry.module.title }}
+                  </a>
+                }
+              </nav>
               <div class="mt-10 space-y-14">
                 @for (entry of modules(); track entry.module.slug) {
                   <app-module-section [module]="entry.module" [notes]="entry.notes" />
@@ -148,6 +142,24 @@ import { NotFoundComponent } from './not-found.component';
                   Browse all notes
                 </a>
               </div>
+            }
+          </div>
+        </section>
+
+        <section class="mt-16 pt-12 border-t border-border">
+          <h2 class="text-2xl font-bold tracking-[-0.02em] text-fg">Videos</h2>
+          <div class="mt-6">
+            @if (relatedVideos().length > 0) {
+              <div class="grid gap-6 md:grid-cols-3">
+                @for (video of relatedVideos(); track video.id) {
+                  <app-video-card [video]="video" />
+                }
+              </div>
+            } @else {
+              <app-empty-videos
+                title="No videos in this topic yet"
+                [description]="'The first ' + current.shortTitle + ' video is not recorded yet. Start with the written notes above.'"
+              />
             }
           </div>
         </section>
