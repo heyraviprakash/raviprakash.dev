@@ -3,10 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { EmptyVideosComponent } from '../components/empty-videos.component';
+import { ModuleSectionComponent } from '../components/module-section.component';
 import { NoteRowComponent } from '../components/note-row.component';
 import { TopicIconComponent } from '../components/topic-icon.component';
 import { VideoCardComponent } from '../components/video-card.component';
-import { getNoteBySlug, getNotesByTopic } from '../data/notes';
+import { getModuleNotes, getNoteBySlug, getNotesByTopic } from '../data/notes';
 import { getTopicBySlug } from '../data/topics';
 import { VIDEOS } from '../data/videos';
 import { SeoService } from '../services/seo.service';
@@ -18,6 +19,7 @@ import { NotFoundComponent } from './not-found.component';
   imports: [
     RouterLink,
     TopicIconComponent,
+    ModuleSectionComponent,
     NoteRowComponent,
     VideoCardComponent,
     EmptyVideosComponent,
@@ -113,13 +115,25 @@ import { NotFoundComponent } from './not-found.component';
           </div>
 
           <div class="mt-6">
-            @if (relatedNotes().length > 0) {
+            @if (modules().length > 0) {
+              <div class="mt-10 space-y-14">
+                @for (entry of modules(); track entry.module.slug) {
+                  <app-module-section [module]="entry.module" [notes]="entry.notes" />
+                }
+              </div>
+              @if (standaloneNotes().length > 0) {
+                <h3 class="mt-16 mb-6 text-xl font-semibold tracking-[-0.02em] text-fg">
+                  More notes on this topic
+                </h3>
+              }
+            }
+            @if (standaloneNotes().length > 0) {
               <div class="border-t border-fg">
-                @for (note of relatedNotes(); track note.slug) {
+                @for (note of standaloneNotes(); track note.slug) {
                   <app-note-row [note]="note" />
                 }
               </div>
-            } @else {
+            } @else if (modules().length === 0) {
               <div class="border-y border-border py-12">
                 <p class="text-base font-medium text-fg">
                   New notes for {{ current.title }} are coming soon.
@@ -156,6 +170,11 @@ export class TopicDetailComponent {
   readonly relatedNotes = computed(() => {
     const current = this.topic();
     return current ? getNotesByTopic(current.slug) : [];
+  });
+  readonly standaloneNotes = computed(() => this.relatedNotes().filter((note) => !note.module));
+  readonly modules = computed(() => {
+    const current = this.topic();
+    return current ? getModuleNotes(current.slug) : [];
   });
   readonly relatedVideos = computed(() => {
     const current = this.topic();

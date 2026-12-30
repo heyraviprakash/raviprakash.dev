@@ -253,6 +253,31 @@
   padding: 0.15rem 0 0.15rem 1.25rem;
 }
 
+.cn-prose details {
+  border-left: 3px solid var(--cn-border);
+  padding-left: 1.25rem;
+}
+
+.cn-prose details[open] {
+  border-left-color: var(--cn-accent);
+}
+
+.cn-prose summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cn-accent);
+}
+
+.cn-prose summary:hover {
+  color: var(--cn-accent-hover);
+}
+
+.cn-prose details > :not(summary) {
+  margin-top: 0.75rem;
+}
+
 .cn-prose > hr {
   border: 0;
   border-top: 1px solid var(--cn-border);

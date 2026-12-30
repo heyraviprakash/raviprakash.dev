@@ -1,3 +1,4 @@
+import { getModulesByTopic, type NoteModule } from './modules';
 import { GENERATED_NOTES } from './notes.generated';
 import type { TopicSlug } from './topics';
 
@@ -9,6 +10,8 @@ import type { TopicSlug } from './topics';
  *
  * To add a new note:
  * 1. Drop `your-slug.md` (with optional YAML frontmatter) inside `public/notes/<topic>/`.
+ *    For a note in a module, use `public/notes/<topic>/<NN-module>/<NN-your-slug>.md`
+ *    (modules are listed in `modules.ts`).
  * 2. Commit & push (or run `npm run sync-notes` locally) — cards, topics, search,
  *    and `sitemap.xml` update automatically.
  */
@@ -21,6 +24,9 @@ export interface NoteItem {
   topic: TopicSlug;
   tags: string[];
   file: string;
+  /** Set for a note that is part of a module, with its place in it. */
+  module?: string;
+  order?: number;
 }
 
 export const NOTES: NoteItem[] = GENERATED_NOTES;
@@ -30,11 +36,29 @@ export function getNoteBySlug(slug: string): NoteItem | undefined {
 }
 
 export function getSortedNotes(): NoteItem[] {
-  return [...NOTES].sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Notes of the same day keep the order that sync-notes gave them.
+  return [...NOTES].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? 1 : -1));
 }
 
 export function getNotesByTopic(topicSlug: TopicSlug): NoteItem[] {
   return getSortedNotes().filter((note) => note.topic === topicSlug);
+}
+
+export interface ModuleWithNotes {
+  module: NoteModule;
+  notes: NoteItem[];
+}
+
+/** The modules of a topic that have notes, each with its notes in reading order. */
+export function getModuleNotes(topicSlug: TopicSlug): ModuleWithNotes[] {
+  return getModulesByTopic(topicSlug)
+    .map((module) => ({
+      module,
+      notes: NOTES.filter((note) => note.module === module.slug).sort(
+        (a, b) => (a.order ?? 0) - (b.order ?? 0),
+      ),
+    }))
+    .filter(({ notes }) => notes.length > 0);
 }
 
 export async function loadNoteMarkdown(note: NoteItem): Promise<string> {
