@@ -17,7 +17,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import DOMPurify from 'dompurify';
 import { map } from 'rxjs';
 import { NoteRowComponent } from '../components/note-row.component';
-import { getNoteBySlug, getSortedNotes, loadNoteMarkdown } from '../data/notes';
+import { getModuleBySlug } from '../data/modules';
+import { getModuleNotes, getNoteBySlug, getSortedNotes, loadNoteMarkdown } from '../data/notes';
 import { SITE_CONFIG } from '../data/site';
 import { getTopicBySlug } from '../data/topics';
 import { formatDisplayDate } from '../lib/format';
@@ -62,6 +63,16 @@ import { NotFoundComponent } from './not-found.component';
               >
                 {{ currentTopic.title }}
               </a>
+              @if (module(); as currentModule) {
+                <span aria-hidden="true">·</span>
+                <a
+                  [routerLink]="['/topics', currentTopic.slug]"
+                  [fragment]="currentModule.slug"
+                  class="font-medium text-accent hover:text-accent-hover"
+                >
+                  Module {{ currentModule.number }}: {{ currentModule.title }}
+                </a>
+              }
             }
             <span aria-hidden="true">·</span>
             <time [attr.datetime]="current.date">{{ formattedDate() }}</time>
@@ -312,6 +323,7 @@ export class NoteDetailComponent {
     const current = this.note();
     return current ? getTopicBySlug(current.topic) : undefined;
   });
+  readonly module = computed(() => getModuleBySlug(this.note()?.module));
   readonly formattedDate = computed(() => {
     const current = this.displayNote();
     return current ? formatDisplayDate(current.date) : '';
@@ -327,18 +339,26 @@ export class NoteDetailComponent {
     ),
   );
 
-  readonly prevNote = computed(() => {
+  /** Oldest to newest, or the modules in reading order for a note that is in one. */
+  private readonly sequence = computed(() => {
     const current = this.note();
-    if (!current) return undefined;
-    const idx = this.allNotes.findIndex((item) => item.slug === current.slug);
-    return idx >= 0 && idx < this.allNotes.length - 1 ? this.allNotes[idx + 1] : undefined;
+    if (!current) return [];
+    return current.module
+      ? getModuleNotes(current.topic).flatMap((entry) => entry.notes)
+      : this.allNotes.filter((item) => !item.module).reverse();
+  });
+  private readonly position = computed(() =>
+    this.sequence().findIndex((item) => item.slug === this.slug()),
+  );
+
+  readonly prevNote = computed(() => {
+    const position = this.position();
+    return position > 0 ? this.sequence()[position - 1] : undefined;
   });
 
   readonly nextNote = computed(() => {
-    const current = this.note();
-    if (!current) return undefined;
-    const idx = this.allNotes.findIndex((item) => item.slug === current.slug);
-    return idx > 0 ? this.allNotes[idx - 1] : undefined;
+    const position = this.position();
+    return position >= 0 ? this.sequence()[position + 1] : undefined;
   });
 
   readonly relatedNotes = computed(() => {
@@ -351,9 +371,11 @@ export class NoteDetailComponent {
       .map((candidate) => {
         const sameTopic = candidate.topic === current.topic ? 3 : 0;
         const sharedTags = candidate.tags.filter((tag) => currentTags.has(tag)).length;
-        return { candidate, score: sameTopic + sharedTags };
+        const sameModule = current.module && candidate.module === current.module ? 5 : 0;
+        return { candidate, score: sameTopic + sameModule + sharedTags };
       })
-      .sort((a, b) => b.score - a.score || (a.candidate.date < b.candidate.date ? 1 : -1))
+      // Equal scores keep the order of allNotes: newest first.
+      .sort((a, b) => b.score - a.score)
       .slice(0, 3)
       .map((entry) => entry.candidate);
   });
@@ -522,10 +544,22 @@ export class NoteDetailComponent {
           USE_PROFILES: { svg: true, svgFilters: true, html: true },
           ADD_TAGS: ['foreignObject'],
         });
+        this.sizeDiagram(node.querySelector('svg'));
       } catch {
         // Keep the readable preformatted fallback if a diagram has a syntax typo.
       }
     }
+  }
+
+  /**
+   * Narrow diagrams stay at their natural width instead of growing very tall, and
+   * very wide ones scroll sideways instead of shrinking until the text is unreadable.
+   */
+  private sizeDiagram(svg: SVGSVGElement | null): void {
+    const width = svg?.viewBox.baseVal?.width;
+    if (!svg || !width) return;
+    if (width < 704) svg.style.minWidth = `min(${Math.round(width)}px, 100%)`;
+    else if (width > 1300) svg.style.minWidth = `${Math.round(width * 0.65)}px`;
   }
 
   retryLoad(): void {
