@@ -7,6 +7,13 @@ topic: "cloud-devops"
 tags: ["gcp", "gke", "kubernetes", "dotnet", "angular", "gateway-api", "ingress"]
 ---
 
+## Simple idea
+
+- **Cluster** = the whole system. **Node** = one machine (VM) in it.
+- **Pod** = the smallest unit, holding your app's container.
+- **Service** = a **stable address** in front of pods that come and go.
+- **Ingress / Gateway** = the **rules** that bring outside traffic to a Service.
+
 ## Contents
 
 1. [The big picture](#1-the-big-picture)

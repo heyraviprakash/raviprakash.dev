@@ -7,6 +7,12 @@ topic: "cloud-devops"
 tags: ["docker", "dotnet", "containers", "devops"]
 ---
 
+## Simple idea
+
+- **Image** = your app **packed together with everything it needs** to run.
+- **Container** = a **running copy** of that image.
+- **Multi-stage build** = build with the big SDK image, then ship only the result in a small runtime image.
+
 If you have ever heard "it works on my machine" right before a release, containers solve that problem directly. With Docker, your application travels together with the exact .NET runtime and OS dependencies it expects.
 
 ## Why multi-stage builds matter

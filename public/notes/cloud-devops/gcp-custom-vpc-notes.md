@@ -1,6 +1,18 @@
-# Custom VPC Networking in GCP
+---
+title: "Custom VPC Networking in GCP"
+summary: "Notes on VPCs, subnets, VMs, routes and firewall rules, using one example throughout."
+date: "2026-12-27"
+topic: "cloud-devops"
+tags: ["gcp", "vpc", "networking", "firewall"]
+---
 
-Notes on VPCs, subnets, VMs, routes and firewall rules, using one example throughout.
+## Simple idea
+
+- **VPC** = your **private network** in GCP. It is **global**.
+- **Subnet** = a **slice of that network** with its own IP range. It is **regional**.
+- **Custom VPC** = you choose the regions and IP ranges yourself, instead of letting GCP create them.
+
+These notes use one example throughout:
 
 | Name | Region | IP range |
 |---|---|---|

@@ -5,6 +5,13 @@ date: "2026-12-19"
 tags: ["system-design", "api", "rest", "graphql", "grpc", "websockets"]
 ---
 
+## Simple idea
+
+- **REST, SOAP, GraphQL, gRPC** = four ways to **ask another program for data or actions**.
+- **WebSocket** = an **always-open connection** where both sides can send at any time.
+
+So: there is no single best one. Choose by **who is calling** (browser, mobile app, another service) and **what they need** (simple, exact fields, very fast, real-time).
+
 ## Quick picture
 
 ```mermaid

@@ -7,6 +7,12 @@ topic: "cloud-devops"
 tags: ["gcp", "cloud-sql", "postgresql", "architecture", "dotnet"]
 ---
 
+## Simple idea
+
+- **Cloud SQL** = a PostgreSQL, MySQL or SQL Server database that **Google runs for you**.
+- **Google handles** the machine, patches, backups and failover.
+- **You handle** the schema, queries, connections and access.
+
 Creating a Cloud SQL database takes a few clicks. Running out of connections, surviving a failover and recovering lost data are the hard parts. This guide covers how Cloud SQL works, then the seven common challenges and their fixes.
 
 The examples use PostgreSQL. The ideas are the same for SQL Server and MySQL, and the differences are pointed out.

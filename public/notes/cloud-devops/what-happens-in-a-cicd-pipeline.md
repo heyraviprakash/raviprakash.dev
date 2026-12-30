@@ -7,6 +7,12 @@ topic: "cloud-devops"
 tags: ["cicd", "github-actions", "gitlab-ci", "devops"]
 ---
 
+## Simple idea
+
+- **CI** = every push is **built and tested** automatically.
+- **CD** = the tested build is **shipped** to staging or production the same way every time.
+- **Pipeline** = the list of steps that does both.
+
 When a pull request shows a green checkmark, it can feel like magic if nobody ever walked you through what ran behind the scenes. In reality, a CI/CD pipeline is simply a clean checklist executed on a fresh temporary machine every time you push code.
 
 ## Breaking down CI vs CD

@@ -1,12 +1,20 @@
 ---
 title: "Monolith vs Microservices: When to Choose What"
-description: "A calm, honest look at the real trade-offs between a modular monolith and microservices — without hype or architecture theatre."
+summary: "A calm, honest look at the real trade-offs between a modular monolith and microservices — without hype or architecture theatre."
 author: "Ravi Prakash"
 date: 2026-12-08
 updated: 2026-12-30
 topic: "Software Architecture & System Design"
 tags: ["architecture", "system-design", "monolith", "microservices"]
 ---
+
+## Simple idea
+
+- **Monolith** = one application, **deployed as one unit**.
+- **Modular monolith** = still one deployment, but with **clear boundaries inside** the code.
+- **Microservices** = many small applications, each **deployed on its own**, talking over the network.
+
+So: start with clear modules, and split one out only when the business needs it.
 
 Few debates in backend engineering generate more unnecessary complexity than monoliths versus microservices. In practice, the decision rarely comes down to which style is "better." It comes down to what the business needs: which parts must scale, change, or stay available independently, and whether that is worth the cost of a network hop.
 

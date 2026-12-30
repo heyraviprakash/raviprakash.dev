@@ -7,6 +7,13 @@ topic: "cloud-devops"
 tags: ["gcp", "cloud-storage", "architecture", "security", "dotnet"]
 ---
 
+## Simple idea
+
+- **Cloud Storage** = a place to keep **files** (images, PDFs, backups) in Google Cloud.
+- **Bucket** = the container. **Object** = one file inside it.
+
+So: it is a file store, not a disk or a database. You replace a whole file; you don't edit part of it.
+
 Uploading a file to Cloud Storage is easy. Keeping files private, safe from overwrites and cheap to store is harder. This guide covers how Cloud Storage works, then the seven common challenges and their fixes.
 
 ## How Cloud Storage works

@@ -5,6 +5,13 @@ date: "2026-12-19"
 tags: ["system-design", "case-study", "payments", "idempotency"]
 ---
 
+## Simple idea
+
+- UPI = send money from **bank account to bank account** in seconds, using only a UPI ID.
+- The app (PhonePe, GPay) is the **front end**, NPCI is the **router in the middle**, and the banks **move the money**.
+
+So: the hard part is not sending money. It is making sure that money is **never lost or debited twice** when something fails midway.
+
 ## What is UPI?
 
 **Unified Payments Interface** – India's real-time payment system run by **NPCI** (National Payments Corporation of India). You send money with a **VPA / UPI ID** (`ravi@okbank`) from apps like PhonePe, Google Pay, Paytm, BHIM. Money moves **bank account to bank account**, 24×7, in seconds.

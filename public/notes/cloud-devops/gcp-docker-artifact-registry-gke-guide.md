@@ -7,6 +7,12 @@ topic: "cloud-devops"
 tags: ["docker", "gke", "kubernetes", "gcp", "artifact-registry", "github-actions", "powershell"]
 ---
 
+## Simple idea
+
+- **Docker** = **packs** your API into an image.
+- **Artifact Registry** = **stores** the image.
+- **GKE** = **runs** the image and keeps it running.
+
 The whole path: **build → push → deploy → expose → troubleshoot**.
 
 All commands are for PowerShell and are on a single line. Replace names in CAPITALS with your own values. Each command has a heading that says what it is for, and its meaning is written below it.

@@ -7,6 +7,12 @@ topic: "python"
 tags: ["python", "beginners", "fundamentals"]
 ---
 
+## Simple idea
+
+- **Variable** = a **name** that points to a value.
+- **Data type** = the **kind of value**: text, whole number, decimal or true/false.
+- **Collection** = one name for **many values**, such as a list or a dictionary.
+
 Learning Python gets much easier once you stop memorizing syntax rules and understand one simple mental model: in Python, a **variable is just a name pointing to an object in memory**.
 
 Unlike C# or Java, you do not have to declare the type up front before assigning a value — though adding optional type hints helps tools and teammates read your code later.

@@ -5,6 +5,12 @@ date: "2026-12-19"
 tags: ["system-design", "case-study", "feed", "scaling"]
 ---
 
+## Simple idea
+
+- Instagram = **store photos**, **follow people**, and **show a feed** of their posts.
+- Storing photos is the easy part: **object storage + CDN**.
+- The hard part is the **feed**: building it fast for millions of users, even when a celebrity posts.
+
 ## 1. Requirements
 
 **Functional**

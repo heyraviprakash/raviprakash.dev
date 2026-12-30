@@ -5,6 +5,12 @@ date: "2026-12-19"
 tags: ["system-design", "case-study", "concurrency", "queues"]
 ---
 
+## Simple idea
+
+- Tatkal booking = **a huge crowd**, **very few seats**, **the same few seconds**.
+- **Control the crowd** with a waiting room, so the servers don't crash.
+- **Protect the seat** with a strongly consistent count, so it is never sold twice.
+
 ## The problem
 
 Tatkal booking opens at **10:00 AM (AC)** and **11:00 AM (non-AC)**. Lakhs of users hit "Book" in the **same few seconds**, for a **very small number of seats**. We must:

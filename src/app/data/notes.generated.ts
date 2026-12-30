@@ -7,10 +7,15 @@ export const GENERATED_NOTES: NoteItem[] = [
     "slug": "gcp-custom-vpc-notes",
     "title": "Custom VPC Networking in GCP",
     "summary": "Notes on VPCs, subnets, VMs, routes and firewall rules, using one example throughout.",
-    "date": "2026-12-30",
+    "date": "2026-12-27",
     "readTime": 8,
     "topic": "cloud-devops",
-    "tags": [],
+    "tags": [
+      "gcp",
+      "vpc",
+      "networking",
+      "firewall"
+    ],
     "file": "/notes/cloud-devops/gcp-custom-vpc-notes.md"
   },
   {
@@ -714,7 +719,7 @@ export const GENERATED_NOTES: NoteItem[] = [
   {
     "slug": "monolith-vs-microservices",
     "title": "Monolith vs Microservices: When to Choose What",
-    "summary": "Few debates in backend engineering generate more unnecessary complexity than monoliths versus microservices. In practice, the decision rarely comes down to which style is \"bette...",
+    "summary": "A calm, honest look at the real trade-offs between a modular monolith and microservices — without hype or architecture theatre.",
     "date": "2026-12-08",
     "readTime": 5,
     "topic": "architecture-system-design",
